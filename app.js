@@ -138,6 +138,7 @@
     try { observe(); } catch (e) { document.querySelectorAll(".reveal").forEach(x => x.classList.add("in")); }
     try { chatStart(); } catch (e) { console.error(e); }
     try { showApology(); } catch (e) { console.error(e); }
+    try { showHearts(); } catch (e) { console.error(e); }
   }
 
   function build() {
@@ -489,6 +490,44 @@
     box.appendChild(btns);
     m.appendChild(box);
     document.body.appendChild(m);
+  }
+
+  /* ---------- "Ikki yurak": u o'z yuragini yoqsa — xabar keladi ---------- */
+  function showHearts() {
+    const y = SAYT.yurak;
+    if (ME !== "bonu" || !y || !y.faol) return;
+    const key = "rb-yurak-" + y.id;
+    try { if (localStorage.getItem(key)) return; } catch {}
+    if ($("#hz")) return;
+    const m = el("div", "hz"); m.id = "hz";
+    const box = el("div", "hz-box");
+    const row = el("div", "hz-row");
+    const mk = (cls, emo, name) => { const w = el("div", "hz-h " + cls); w.appendChild(el("span", "hz-e", emo)); w.appendChild(el("small", null, name)); return w; };
+    const his = mk("on", "❤️", KEYS.names.rahmatulloh.ism);
+    const hers = mk("off", "🤍", KEYS.names.bonu.ism);
+    row.appendChild(his); row.appendChild(hers);
+    box.appendChild(row);
+    const t = el("p", "hz-t", y.matn); box.appendChild(t);
+    const hint = el("p", "hz-hint", "👆 yuragingga teg"); box.appendChild(hint);
+    const later = el("button", "hz-later", "Keyinroq"); later.type = "button"; later.onclick = () => m.remove();
+    box.appendChild(later);
+    m.appendChild(box); document.body.appendChild(m);
+    let done = false;
+    hers.onclick = async e => {
+      if (done) return; done = true;
+      try { localStorage.setItem(key, "1"); } catch {}
+      hers.classList.remove("off"); hers.classList.add("on"); hers.querySelector(".hz-e").textContent = "❤️";
+      burst(e.clientX, e.clientY, 36);
+      setTimeout(() => row.classList.add("join"), 700);
+      setTimeout(() => { row.textContent = ""; row.appendChild(el("span", "hz-one", "💞")); t.textContent = "Ikkalamizniki 🤍"; hint.remove(); later.remove(); }, 1500);
+      try {
+        if (DB && CK) {
+          await fetch(`${DB}/chat.json`, { method: "POST", body: JSON.stringify(await encJson({ from: ME, text: "❤️ Yuragimni yoqdim", t: Date.now() })) });
+          lastNotify = 0; notifyOther("❤️ Yuragini yoqdi");
+        }
+      } catch {}
+      setTimeout(() => m.remove(), 4200);
+    };
   }
 
   function openLetter(title, text) {
