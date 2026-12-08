@@ -578,8 +578,6 @@
       ab.onclick = () => { if (SAYT.gemini && !CFG.gemini) CFG.gemini = SAYT.gemini; openAI(); };
       ai.appendChild(ab); box.appendChild(ai);
     }
-    const later = el("button", "hz-later", "Hozir javob bermayman"); later.type = "button"; later.onclick = () => m.remove();
-    box.appendChild(later);
     m.appendChild(box); document.body.appendChild(m);
   }
 
