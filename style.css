@@ -487,3 +487,12 @@ body.tg-open .music,body.tg-open .chat-fab{display:none}
 .hz-t{font-family:"Playfair Display",serif;font-style:italic;font-size:22px;line-height:1.5;margin:0 0 10px}
 .hz-hint{font:14px "Nunito",sans-serif;opacity:.75;margin:0 0 22px;animation:float 2s infinite}
 .hz-later{border:0;background:none;color:rgba(255,255,255,.55);font-size:13px;text-decoration:underline}
+
+.hz{overflow-y:auto}
+.hz-v p{font:italic 16px/1.55 "Playfair Display",serif;color:rgba(255,255,255,.88);margin:0 0 6px;opacity:0;animation:hzin .9s forwards}
+.hz-v{margin-bottom:14px}
+.hz-t{opacity:0;animation:hzin .9s forwards}
+@keyframes hzin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hz-row{margin-bottom:20px}
+.hz-e{font-size:68px}
+@media (prefers-reduced-motion:reduce){.hz-v p,.hz-t{opacity:1}}

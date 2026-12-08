@@ -507,7 +507,8 @@
     const hers = mk("off", "🤍", KEYS.names.bonu.ism);
     row.appendChild(his); row.appendChild(hers);
     box.appendChild(row);
-    const t = el("p", "hz-t", y.matn); box.appendChild(t);
+    if (y.satrlar) { const v = el("div", "hz-v"); y.satrlar.forEach((x, i) => { const l = el("p", null, x); l.style.animationDelay = (0.3 + i * 0.7) + "s"; v.appendChild(l); }); box.appendChild(v); }
+    const t = el("p", "hz-t", y.matn); t.style.animationDelay = (0.3 + (y.satrlar || []).length * 0.7) + "s"; box.appendChild(t);
     const hint = el("p", "hz-hint", "👆 yuragingga teg"); box.appendChild(hint);
     const later = el("button", "hz-later", "Keyinroq"); later.type = "button"; later.onclick = () => m.remove();
     box.appendChild(later);
@@ -519,7 +520,7 @@
       hers.classList.remove("off"); hers.classList.add("on"); hers.querySelector(".hz-e").textContent = "❤️";
       burst(e.clientX, e.clientY, 36);
       setTimeout(() => row.classList.add("join"), 700);
-      setTimeout(() => { row.textContent = ""; row.appendChild(el("span", "hz-one", "💞")); t.textContent = "Ikkalamizniki 🤍"; hint.remove(); later.remove(); }, 1500);
+      setTimeout(() => { row.textContent = ""; row.appendChild(el("span", "hz-one", "💞")); t.textContent = y.yakun || "Ikkalamizniki 🤍"; const v = box.querySelector(".hz-v"); if (v) v.remove(); hint.remove(); later.remove(); }, 1500);
       try {
         if (DB && CK) {
           await fetch(`${DB}/chat.json`, { method: "POST", body: JSON.stringify(await encJson({ from: ME, text: "❤️ Yuragimni yoqdim", t: Date.now() })) });
