@@ -139,6 +139,7 @@
     try { chatStart(); } catch (e) { console.error(e); }
     try { showApology(); } catch (e) { console.error(e); }
     try { showHearts(); } catch (e) { console.error(e); }
+    try { showQuestion(); } catch (e) { console.error(e); }
   }
 
   function build() {
@@ -529,6 +530,57 @@
       } catch {}
       setTimeout(() => m.remove(), 4200);
     };
+  }
+
+  /* ---------- "Bitta savol" + ochiq AI maslahatchi ---------- */
+  function showQuestion() {
+    const q = SAYT.savol;
+    if (ME !== "bonu" || !q || !q.faol) return;
+    const key = "rb-savol-" + q.id;
+    try { if (localStorage.getItem(key)) return; } catch {}
+    if ($("#sq")) return;
+    // yurak yoki boshqa oyna ochiq bo'lsa, u yopilguncha kutamiz
+    if ($("#hz") || $("#kc")) { setTimeout(showQuestion, 600); return; }
+    const m = el("div", "hz sq"); m.id = "sq";
+    const box = el("div", "hz-box sq-box");
+    box.appendChild(el("p", "sq-in", q.kirish));
+    box.appendChild(el("h3", "sq-q", q.savol));
+    const opts = el("div", "sq-opts");
+    const ans = [
+      ["💔", "Tugadi", "Tushunarli. Javobing uchun rahmat 🤍"],
+      ["🤍", "Yarashishni xohlayman", "🤍"],
+      ["🕊️", "Gaplashish kerak", "Chat ochiq — xohlagan paytingda yoz 💬"],
+    ];
+    ans.forEach(([emo, txt, after]) => {
+      const b = el("button", "sq-opt", emo + " " + txt); b.type = "button";
+      b.onclick = async e => {
+        try { localStorage.setItem(key, txt); } catch {}
+        opts.textContent = ""; box.querySelector(".sq-q").textContent = after;
+        if (txt.startsWith("Yarash")) burst(e.clientX, e.clientY, 30);
+        try {
+          if (DB && CK) {
+            await fetch(`${DB}/chat.json`, { method: "POST", body: JSON.stringify(await encJson({ from: ME, text: "Savolga javobim: " + emo + " " + txt, t: Date.now() })) });
+            lastNotify = 0; notifyOther("Savolga javob berdi: " + emo + " " + txt);
+          }
+        } catch {}
+        if (txt.startsWith("Gaplash") && DB) {
+          const go = el("button", "sq-opt", "💬 Chatni ochish"); go.type = "button";
+          go.onclick = () => { m.remove(); openChat(); }; opts.appendChild(go);
+        } else setTimeout(() => m.remove(), 3000);
+      };
+      opts.appendChild(b);
+    });
+    box.appendChild(opts);
+    if (CFG.gemini || SAYT.gemini) {
+      const ai = el("div", "sq-ai");
+      ai.appendChild(el("p", null, "🕊️ Bu yerda betaraf AI maslahatchi (Gemini) bor. Xohlasang, ichingdagini unga yozib, maslahat olishing mumkin. Yozganlaring faqat senga ko'rinadi."));
+      const ab = el("button", "sq-aib", "AI maslahatchi bilan gaplashish"); ab.type = "button";
+      ab.onclick = () => { if (SAYT.gemini && !CFG.gemini) CFG.gemini = SAYT.gemini; openAI(); };
+      ai.appendChild(ab); box.appendChild(ai);
+    }
+    const later = el("button", "hz-later", "Hozir javob bermayman"); later.type = "button"; later.onclick = () => m.remove();
+    box.appendChild(later);
+    m.appendChild(box); document.body.appendChild(m);
   }
 
   function openLetter(title, text) {
@@ -1108,7 +1160,7 @@ Qoidalar:
     aiDom(); aiRefresh();
     $("#ai").hidden = false;
     if (!$("#ai-log").children.length) {
-      aiBubble("model", `Salom, ${KEYS.names[ME].ism} 🤍 Men betaraf maslahatchiman. Nima bo'lganini ochiq yoz — kim nima dedi, seni nima xafa qildi. Ikkalangizning ham his-tuyg'ularingizni hurmat qilgan holda, qanday yarashish mumkinligini aytib beraman.`);
+      aiBubble("model", `Salom, ${KEYS.names[ME].ism} 🤍 Men betaraf AI maslahatchiman (Gemini). Bu yerda yozganlaring hech kimga ko'rinmaydi — faqat o'zing "Chatga ulashish"ni bossang boradi. Nima bo'lganini ochiq yoz — kim nima dedi, seni nima xafa qildi. Ikkalangizning ham his-tuyg'ularingizni hurmat qilgan holda, qanday yarashish mumkinligini aytib beraman.`);
     }
   }
   async function saveKey() {

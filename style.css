@@ -500,3 +500,15 @@ body.tg-open .music,body.tg-open .chat-fab{display:none}
 /* chat ochiq bo'lsa orqadagi sahifa umuman chizilmasin (iPhone'dagi ustma-ust chiqish xatosi) */
 body.tg-open #app > section, body.tg-open #app > header, body.tg-open #app > nav, body.tg-open #app > footer, body.tg-open #hearts{visibility:hidden}
 .tg{isolation:isolate;-webkit-transform:translateZ(0);transform:translateZ(0)}
+
+/* bitta savol */
+.sq{z-index:77}
+.ai-panel{z-index:78}
+.sq-in{font:italic 16px/1.55 "Playfair Display",serif;color:rgba(255,255,255,.85);margin:0 0 10px}
+.sq-q{font:700 23px/1.4 "Playfair Display",serif;color:#fff;margin:0 0 20px}
+.sq-opts{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.sq-opt{border:0;border-radius:16px;padding:15px;font:700 16px "Nunito",sans-serif;color:#6d1a36;background:#fff;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.sq-opt:active{transform:scale(.98)}
+.sq-ai{background:rgba(255,255,255,.1);border-radius:16px;padding:12px 14px;margin-bottom:14px;text-align:left}
+.sq-ai p{font:13.5px/1.5 "Nunito",sans-serif;color:rgba(255,255,255,.85);margin:0 0 10px}
+.sq-aib{width:100%;border:0;border-radius:12px;padding:11px;background:#7b5cd6;color:#fff;font:700 14px "Nunito",sans-serif}
