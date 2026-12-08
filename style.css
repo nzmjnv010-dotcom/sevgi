@@ -496,3 +496,7 @@ body.tg-open .music,body.tg-open .chat-fab{display:none}
 .hz-row{margin-bottom:20px}
 .hz-e{font-size:68px}
 @media (prefers-reduced-motion:reduce){.hz-v p,.hz-t{opacity:1}}
+
+/* chat ochiq bo'lsa orqadagi sahifa umuman chizilmasin (iPhone'dagi ustma-ust chiqish xatosi) */
+body.tg-open #app > section, body.tg-open #app > header, body.tg-open #app > nav, body.tg-open #app > footer, body.tg-open #hearts{visibility:hidden}
+.tg{isolation:isolate;-webkit-transform:translateZ(0);transform:translateZ(0)}

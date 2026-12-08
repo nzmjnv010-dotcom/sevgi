@@ -752,6 +752,8 @@
   }
   function chatStart() {
     if (!DB || es) return;
+    // Chat oynasini sahifa tarkibidan tashqariga ko'chiramiz (iPhone'da orqadagi narsalar ustiga chiqmasin)
+    ["#tg", "#tg-sheet"].forEach(q => { const n = $(q); if (n && n.parentNode !== document.body) document.body.appendChild(n); });
     $("#chat-fab").hidden = false; $("#nav-chat").hidden = false;
     if (!$("#tg-ai")) {
       const b = el("button", "tg-aib", "🕊️"); b.id = "tg-ai"; b.type = "button"; b.title = "Yarashtiruvchi (AI)";
