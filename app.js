@@ -103,7 +103,7 @@
   });
 
   function openEnvelope(user) {
-    if (user === "bonu" && SAYT && SAYT.vidolashuv && SAYT.vidolashuv.faol) { stopSong(); enter(user); return; }
+    if (user === "bonu" && SAYT && SAYT.vidolashuv && SAYT.vidolashuv.faol) { enter(user); return; }
     $("#env-text").textContent = user === "bonu" ? "Seni sevaman, Bonu" : "Xush kelibsan";
     show("envelope");
     setTimeout(() => { enter(user); music(true); }, 2600);
@@ -586,7 +586,16 @@
   /* ---------- Vidolashuv sahifasi ---------- */
   function showFarewell() {
     const v = SAYT.vidolashuv;
-    try { const a = $("#song"); if (a) { a.pause(); } } catch {}
+    try {
+      const a = $("#song");
+      if (a) {
+        a.pause(); $("#music").classList.remove("on"); $("#music").hidden = true;
+        if (KEYS.xayr) {
+          a.src = KEYS.xayr; a.loop = true; a.currentTime = 0;
+          a.play().catch(() => document.addEventListener("pointerdown", () => a.play().catch(() => {}), { once: true }));
+        }
+      }
+    } catch {}
     document.querySelectorAll(".screen").forEach(x => x.classList.remove("active"));
     if ($("#fw")) return;
     const m = el("div", "fw"); m.id = "fw";
