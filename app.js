@@ -601,6 +601,26 @@
     });
     m.appendChild(g);
     m.appendChild(el("p", "fw-h", "🤍"));
+    if (DB) {
+      const w = el("div", "fw-w");
+      w.appendChild(el("p", "fw-wl", "Aytmoqchi bo'lgan gaping bo'lsa, shu yerga yoz"));
+      const ta = el("textarea"); ta.rows = 3; ta.maxLength = 2000; ta.placeholder = "Xabar...";
+      const st = el("p", "fw-st");
+      const send = el("button", "fw-send", "Yuborish"); send.type = "button";
+      send.onclick = async () => {
+        const text = ta.value.trim(); if (!text || !CK) return;
+        send.disabled = true; st.textContent = "Yuborilmoqda…";
+        try {
+          const r = await fetch(`${DB}/chat.json`, { method: "POST", body: JSON.stringify(await encJson({ from: ME, text, t: Date.now() })) });
+          if (!r.ok) throw 0;
+          lastNotify = 0; notifyOther("💌 Yangi xabar yozdi");
+          ta.value = ""; st.textContent = "Yuborildi 🤍";
+        } catch { st.textContent = "Yuborilmadi, internetni tekshirib qayta urinib ko'r"; }
+        send.disabled = false;
+      };
+      w.appendChild(ta); w.appendChild(send); w.appendChild(st);
+      m.appendChild(w);
+    }
     const out = el("button", "fw-out", "Chiqish"); out.type = "button";
     out.onclick = () => { store.del(); location.reload(); };
     m.appendChild(out);
