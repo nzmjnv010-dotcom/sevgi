@@ -123,6 +123,7 @@
   let ME = null;
   function enter(user) {
     ME = user;
+    if (user === "bonu" && SAYT.vidolashuv && SAYT.vidolashuv.faol) { showFarewell(); return; }
     show("app");
     const u = KEYS.names[user];
     const s = SAYT.salom[user];
@@ -579,6 +580,30 @@
       ai.appendChild(ab); box.appendChild(ai);
     }
     m.appendChild(box); document.body.appendChild(m);
+  }
+
+  /* ---------- Vidolashuv sahifasi ---------- */
+  function showFarewell() {
+    const v = SAYT.vidolashuv;
+    try { const a = $("#song"); if (a) { a.pause(); } } catch {}
+    document.querySelectorAll(".screen").forEach(x => x.classList.remove("active"));
+    if ($("#fw")) return;
+    const m = el("div", "fw"); m.id = "fw";
+    m.appendChild(el("h1", "fw-t script", v.sarlavha));
+    m.appendChild(el("p", "fw-s", v.matn));
+    const g = el("div", "fw-g");
+    const list = (SAYT.rasmlar || []).filter((_, i) => !v.rasmlar || v.rasmlar.includes(i));
+    list.forEach((r, i) => {
+      const f = el("figure", "fw-p"); const img = el("img"); img.alt = ""; f.appendChild(img);
+      f.style.animationDelay = (0.6 + i * 0.35) + "s"; g.appendChild(f);
+      blobUrl(r.fayl, "image/jpeg").then(u => { img.src = u; }).catch(() => f.remove());
+    });
+    m.appendChild(g);
+    m.appendChild(el("p", "fw-h", "🤍"));
+    const out = el("button", "fw-out", "Chiqish"); out.type = "button";
+    out.onclick = () => { store.del(); location.reload(); };
+    m.appendChild(out);
+    document.body.appendChild(m);
   }
 
   function openLetter(title, text) {

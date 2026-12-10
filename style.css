@@ -512,3 +512,16 @@ body.tg-open #app > section, body.tg-open #app > header, body.tg-open #app > nav
 .sq-ai{background:rgba(255,255,255,.1);border-radius:16px;padding:12px 14px;margin-bottom:14px;text-align:left}
 .sq-ai p{font:13.5px/1.5 "Nunito",sans-serif;color:rgba(255,255,255,.85);margin:0 0 10px}
 .sq-aib{width:100%;border:0;border-radius:12px;padding:11px;background:#7b5cd6;color:#fff;font:700 14px "Nunito",sans-serif}
+
+/* vidolashuv */
+.fw{position:fixed;inset:0;z-index:90;overflow-y:auto;padding:max(48px,env(safe-area-inset-top)) 18px 40px;text-align:center;
+  background:linear-gradient(170deg,#1b1016 0%,#2a1620 55%,#1b1016 100%);color:#f3e3ea}
+.fw-t{font-size:clamp(42px,11vw,70px);color:#f2c6d6;margin:10px 0 6px;font-weight:400;opacity:0;animation:hzin 1.4s .2s forwards}
+.fw-s{font:italic 19px/1.6 "Playfair Display",serif;color:rgba(243,227,234,.8);margin:0 0 30px;opacity:0;animation:hzin 1.4s .5s forwards}
+.fw-g{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:560px;margin:0 auto}
+.fw-p{margin:0;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#2f1d26;opacity:0;animation:hzin 1.2s forwards;
+  filter:grayscale(.35) sepia(.15);box-shadow:0 14px 30px -14px rgba(0,0,0,.7)}
+.fw-p:nth-child(odd){transform:rotate(-1.5deg)} .fw-p:nth-child(even){transform:rotate(1.5deg)}
+.fw-p img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block}
+.fw-h{font-size:26px;margin:28px 0 12px;opacity:.8}
+.fw-out{border:0;background:none;color:rgba(243,227,234,.5);font-size:13px;text-decoration:underline}
