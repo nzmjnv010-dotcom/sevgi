@@ -103,6 +103,7 @@
   });
 
   function openEnvelope(user) {
+    if (user === "bonu" && SAYT && SAYT.vidolashuv && SAYT.vidolashuv.faol) { stopSong(); enter(user); return; }
     $("#env-text").textContent = user === "bonu" ? "Seni sevaman, Bonu" : "Xush kelibsan";
     show("envelope");
     setTimeout(() => { enter(user); music(true); }, 2600);
