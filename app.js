@@ -116,6 +116,7 @@
     document.querySelectorAll(".who-btn").forEach(b => b.classList.remove("sel"));
     music(false);
     chatStop();
+    ME = null;
     show("login");
   });
 
@@ -124,6 +125,7 @@
   let ME = null;
   function enter(user) {
     ME = user;
+    startPresence();
     if (user === "bonu" && SAYT.vidolashuv && SAYT.vidolashuv.faol) { showFarewell(); return; }
     show("app");
     const u = KEYS.names[user];
@@ -855,6 +857,19 @@
       if (m.type === "cfg") { if (!CFG._t || m.t > CFG._t) CFG = { ...(m.cfg || {}), _t: m.t }; aiRefresh(); return null; }
       msgs.set(id, m); return m;
     } catch { return null; }
+  }
+  /* ---------- 🟢 Onlayn: saytda turganingizda (chat ochilmasa ham) ---------- */
+  let presenceOn = false;
+  function presenceBeat() {
+    if (!DB || !ME || document.visibilityState !== "visible") return;
+    fetch(`${DB}/seen/${ME}.json`, { method: "PUT", body: String(Date.now()) }).catch(() => {});
+  }
+  function startPresence() {
+    if (presenceOn || !DB) return;
+    presenceOn = true;
+    presenceBeat();
+    setInterval(presenceBeat, 25000);
+    document.addEventListener("visibilitychange", presenceBeat);
   }
   function chatStart() {
     if (!DB || es) return;
