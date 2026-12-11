@@ -622,6 +622,7 @@
         try {
           const r = await fetch(`${DB}/chat.json`, { method: "POST", body: JSON.stringify(await encJson({ from: ME, text, t: Date.now() })) });
           if (!r.ok) throw 0;
+          fetch(`${DB}/seen/${ME}.json`, { method: "PUT", body: String(Date.now()) }).catch(() => {});
           lastNotify = 0; notifyOther("💌 Yangi xabar yozdi");
           ta.value = ""; st.textContent = "Yuborildi 🤍";
         } catch { st.textContent = "Yuborilmadi, internetni tekshirib qayta urinib ko'r"; }
